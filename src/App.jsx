@@ -6,6 +6,8 @@ import Inicio from './pages/Inicio';
 import Navbar from './components/Navbar/Navbar';
 import MobileOrderBar from './components/MobileOrderBar/MobileOrderBar';
 import SiteFooter from './components/home/SiteFooter/SiteFooter';
+import NavidadDecor from './components/Navidad/NavidadDecor';
+import SantaSaludando from './components/Navidad/SantaSaludando';
 
 const MenuDulce = lazy(() => import('./pages/MenuDulce/MenuDulce'));
 const MenuSalado = lazy(() => import('./pages/MenuSalado/MenuSalado'));
@@ -49,6 +51,9 @@ export default function App() {
 
       <SiteFooter />
       <MobileOrderBar />
+
+      <NavidadDecor />
+      <SantaSaludando />
 
       <Analytics />
       <SpeedInsights />

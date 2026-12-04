@@ -1,5 +1,7 @@
 import { applyTheme, getInitialTheme } from "./theme";
+import { applyNavidad } from "./components/Navidad/navidad";
 applyTheme(getInitialTheme());
+applyNavidad();
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'

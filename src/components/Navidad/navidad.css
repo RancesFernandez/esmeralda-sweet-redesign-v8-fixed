@@ -1,0 +1,479 @@
+/* =========================================================
+   NAVIDAD — Esmeralda Sweet
+   Todo está escopado a html.navidad (se activa desde navidad.js),
+   así que se apaga sin dejar rastros en el diseño original.
+   ========================================================= */
+
+html.navidad {
+  --nv-rojo: #b3243a;
+  --nv-rojo-vivo: #d63a50;
+  --nv-dorado: #d9ac45;
+  --nv-pino: #0a6048;
+  --nv-nieve: #ffffff;
+
+  /* Bastón de caramelo */
+  --nv-stripe: repeating-linear-gradient(-45deg, var(--nv-rojo) 0 7px, #fff 7px 14px);
+
+  /* Borde de nieve acumulada (gotas de distinto tamaño) */
+  --nv-cap-img:
+    radial-gradient(ellipse 10px 14px at 12px 0, var(--nv-nieve) 96%, transparent 100%),
+    radial-gradient(ellipse 7px 9px at 33px 0, var(--nv-nieve) 96%, transparent 100%),
+    linear-gradient(var(--nv-nieve), var(--nv-nieve));
+  --nv-cap-size: 46px 100%, 46px 100%, 100% 5px;
+}
+
+html.navidad[data-theme="dark"] {
+  --nv-rojo: #c93a50;
+  --nv-nieve: #eef3f8;
+}
+
+html.navidad ::selection {
+  background: rgba(179, 36, 58, 0.22);
+}
+
+/* =========================================================
+   NIEVE
+   ========================================================= */
+.nv-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nv-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #e1effa 72%);
+  box-shadow:
+    0 0 0 0.6px rgba(120, 165, 205, 0.55),
+    0 0 6px rgba(255, 255, 255, 0.9);
+  opacity: var(--o);
+  animation: nv-caer var(--d) linear var(--dl) infinite;
+  will-change: transform;
+}
+
+@keyframes nv-caer {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+  }
+
+  50% {
+    transform: translate3d(var(--dr), 50vh, 0);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--dr) * -0.6), 108vh, 0);
+  }
+}
+
+/* =========================================================
+   LUCES EN EL HEADER
+   ========================================================= */
+html.navidad .site-header::before,
+html.navidad .site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 30px;
+  margin-top: -1px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: 120px 30px;
+  pointer-events: none;
+}
+
+html.navidad .site-header::before {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2230%22%20viewBox%3D%220%200%20120%2030%22%3E%3Cpath%20d%3D%22M0%201Q30%2013%2060%201Q90%2013%20120%201%22%20fill%3D%22none%22%20stroke%3D%22%232e5748%22%20stroke-width%3D%221.4%22%2F%3E%3Crect%20x%3D%2213.6%22%20y%3D%224.8%22%20width%3D%222.8%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%232e5748%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23ff4d63%22%20opacity%3D%22.2%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%23ff4d63%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2213.5%22%20rx%3D%223.3%22%20ry%3D%224.6%22%20fill%3D%22%23ff4d63%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2212%22%20rx%3D%22.9%22%20ry%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Crect%20x%3D%2273.6%22%20y%3D%224.8%22%20width%3D%222.8%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%232e5748%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23ffc83d%22%20opacity%3D%22.2%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%23ffc83d%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2275%22%20cy%3D%2213.5%22%20rx%3D%223.3%22%20ry%3D%224.6%22%20fill%3D%22%23ffc83d%22%2F%3E%3Cellipse%20cx%3D%2274%22%20cy%3D%2212%22%20rx%3D%22.9%22%20ry%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+  animation: nv-titila-a 2.4s ease-in-out infinite;
+}
+
+html.navidad .site-header::after {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2230%22%20viewBox%3D%220%200%20120%2030%22%3E%3Cpath%20d%3D%22M0%201Q30%2013%2060%201Q90%2013%20120%201%22%20fill%3D%22none%22%20stroke%3D%22%232e5748%22%20stroke-width%3D%221.4%22%2F%3E%3Crect%20x%3D%2243.6%22%20y%3D%224.8%22%20width%3D%222.8%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%232e5748%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%2338c98f%22%20opacity%3D%22.2%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%2338c98f%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2213.5%22%20rx%3D%223.3%22%20ry%3D%224.6%22%20fill%3D%22%2338c98f%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2212%22%20rx%3D%22.9%22%20ry%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Crect%20x%3D%22103.6%22%20y%3D%224.8%22%20width%3D%222.8%22%20height%3D%224%22%20rx%3D%22.8%22%20fill%3D%22%232e5748%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23fff1b8%22%20opacity%3D%22.2%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%23fff1b8%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2213.5%22%20rx%3D%223.3%22%20ry%3D%224.6%22%20fill%3D%22%23fff1b8%22%2F%3E%3Cellipse%20cx%3D%22104%22%20cy%3D%2212%22%20rx%3D%22.9%22%20ry%3D%221.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+  animation: nv-titila-b 2.4s ease-in-out infinite;
+}
+
+@keyframes nv-titila-a {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes nv-titila-b {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Gorrito de Santa sobre el logo */
+html.navidad .brand {
+  position: relative;
+}
+
+html.navidad .brand::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -6px;
+  z-index: 2;
+  width: 27px;
+  height: 25px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2040%22%3E%3Cpath%20d%3D%22M7%2027C6%2011%2016%203%2028%204C37%205%2041%2014%2042%2025C37%2020%2030%2019%2024%2021Z%22%20fill%3D%22%23d63a50%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%229%22%20rx%3D%224.5%22%20fill%3D%22%23fff%22%20stroke%3D%22%23cdd5dd%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2226%22%20r%3D%224.6%22%20fill%3D%22%23fff%22%20stroke%3D%22%23cdd5dd%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+/* =========================================================
+   HERO Y CABECERAS: banco de nieve
+   ========================================================= */
+html.navidad .hero-home::after,
+html.navidad .catalog-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 2;
+  height: 26px;
+  background:
+    radial-gradient(ellipse 36px 17px at 36px 100%, var(--nv-nieve) 96%, transparent 100%) 0 0 / 72px 100% repeat-x,
+    radial-gradient(ellipse 24px 11px at 24px 100%, var(--nv-nieve) 96%, transparent 100%) 31px 0 / 83px 100% repeat-x,
+    linear-gradient(var(--nv-nieve), var(--nv-nieve)) 0 100% / 100% 8px no-repeat;
+  pointer-events: none;
+}
+
+html.navidad .hero-home__eyebrow {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   TÍTULOS DE SECCIÓN: guirnalda de lucecitas
+   ========================================================= */
+html.navidad .section-title::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 10px;
+  margin: 16px 0 0;
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle 3.4px at 5px 5px, var(--nv-rojo) 96%, transparent 100%),
+    radial-gradient(circle 3.4px at 5px 5px, var(--nv-pino) 96%, transparent 100%),
+    radial-gradient(circle 3.4px at 5px 5px, var(--nv-dorado) 96%, transparent 100%);
+  background-position: 0 0, 22px 0, 44px 0;
+  background-size: 66px 10px;
+  background-repeat: repeat-x;
+}
+
+html.navidad .section-heading .section-title::after {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+html.navidad[data-theme="dark"] .section-title::after {
+  background-image:
+    radial-gradient(circle 3.4px at 5px 5px, var(--nv-rojo-vivo) 96%, transparent 100%),
+    radial-gradient(circle 3.4px at 5px 5px, #55b892 96%, transparent 100%),
+    radial-gradient(circle 3.4px at 5px 5px, var(--nv-dorado) 96%, transparent 100%);
+}
+
+html.navidad .section-kicker {
+  color: var(--nv-rojo);
+}
+
+html.navidad .hero-home .section-kicker,
+html.navidad .event-cta .section-kicker {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+html.navidad[data-theme="dark"] .section-kicker {
+  color: #ff8a9b;
+}
+
+/* Fondos suaves con nieve fina */
+html.navidad .section--soft {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.95) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 46% 88%, rgba(255, 255, 255, 0.9) 0 1.8px, transparent 2.6px);
+  background-size: 120px 120px, 90px 90px, 150px 150px;
+}
+
+html.navidad[data-theme="dark"] .section--soft {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.08) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.07) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 46% 88%, rgba(255, 255, 255, 0.07) 0 1.8px, transparent 2.6px);
+}
+
+/* =========================================================
+   CARDS DE PRODUCTO
+   nieve arriba, bolita colgando y bastón de caramelo abajo
+   ========================================================= */
+html.navidad .product-card {
+  --bb-hi: #ffb3bd;
+  --bb: #c8283c;
+  --bb-lo: #8c1226;
+}
+
+html.navidad .product-card:nth-child(3n + 2) {
+  --bb-hi: #8fe0bd;
+  --bb: #12805f;
+  --bb-lo: #07442f;
+}
+
+html.navidad .product-card:nth-child(3n) {
+  --bb-hi: #ffe9a8;
+  --bb: #d9a93a;
+  --bb-lo: #8f6a14;
+}
+
+html.navidad .product-card::before,
+html.navidad .menu-showcase-card::before,
+html.navidad .menu-option-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 6;
+  height: 22px;
+  background-image: var(--nv-cap-img);
+  background-size: var(--nv-cap-size);
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 0;
+  filter: drop-shadow(0 1px 1px rgba(40, 35, 27, 0.2));
+  pointer-events: none;
+}
+
+html.navidad .product-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  height: 5px;
+  background: var(--nv-stripe);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+html.navidad .product-card__image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 18px;
+  z-index: 7;
+  width: 18px;
+  height: 38px;
+  background:
+    linear-gradient(#d9ac45, #d9ac45) 50% 14px / 6px 5px no-repeat,
+    radial-gradient(circle at 36% 32%, var(--bb-hi) 0 12%, var(--bb) 46%, var(--bb-lo) 100%) 50% 100% / 18px 18px no-repeat,
+    linear-gradient(rgba(60, 50, 40, 0.55), rgba(60, 50, 40, 0.55)) 50% 0 / 1px 14px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+  transform-origin: 50% 0;
+  animation: nv-bolita 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+html.navidad .product-card:nth-child(2n) .product-card__image::after {
+  animation-delay: -1.7s;
+}
+
+html.navidad .product-card:nth-child(3n) .product-card__image::after {
+  animation-delay: -3.1s;
+}
+
+@keyframes nv-bolita {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+html.navidad .product-card:hover,
+html.navidad .product-card:focus-visible {
+  border-color: rgba(179, 36, 58, 0.32);
+  box-shadow:
+    0 18px 38px rgba(40, 35, 27, 0.12),
+    0 0 0 3px rgba(179, 36, 58, 0.07);
+}
+
+/* =========================================================
+   OTRAS CARDS Y ELEMENTOS
+   ========================================================= */
+html.navidad .review-card::before {
+  height: 4px;
+  background: var(--nv-stripe);
+  opacity: 0.9;
+}
+
+html.navidad .review-card:hover {
+  border-color: rgba(179, 36, 58, 0.28);
+}
+
+html.navidad .step-number {
+  color: var(--nv-rojo);
+}
+
+html.navidad .info-icon {
+  box-shadow:
+    0 0 0 2px var(--nv-nieve),
+    0 0 0 3.5px rgba(179, 36, 58, 0.45);
+}
+
+html.navidad .faq-list summary::after {
+  color: var(--nv-rojo);
+}
+
+html.navidad .category-pill:hover,
+html.navidad .category-pill--active {
+  background: var(--nv-rojo);
+  color: #fff;
+}
+
+/* Botones: verde esmeralda que se vuelve rojo navideño al pasar el mouse */
+html.navidad .btn-primary,
+html.navidad .nav-cta {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%);
+}
+
+html.navidad .btn-primary:hover,
+html.navidad .nav-cta:hover {
+  background-color: var(--nv-rojo);
+  border-color: var(--nv-rojo);
+  box-shadow: 0 8px 20px rgba(179, 36, 58, 0.28);
+}
+
+html.navidad .btn-secondary:hover {
+  border-color: var(--nv-rojo);
+  color: var(--nv-rojo);
+}
+
+/* Llamado a eventos: pino con nieve y bastón de caramelo */
+html.navidad .event-cta {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px) 0 0 / 90px 90px,
+    radial-gradient(circle at 62% 70%, rgba(255, 255, 255, 0.12) 0 1.5px, transparent 2.5px) 0 0 / 70px 70px,
+    linear-gradient(135deg, #0a6048, #0f7a5b 55%, #0a6048);
+}
+
+html.navidad .event-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: var(--nv-stripe);
+  pointer-events: none;
+}
+
+html.navidad .event-cta .btn-primary {
+  background-color: var(--nv-rojo);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+html.navidad .event-cta .btn-primary:hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: var(--nv-rojo);
+}
+
+/* Banner animado */
+html.navidad .animated-banner {
+  background: var(--nv-rojo);
+  color: #fff;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+html.navidad .site-footer {
+  position: relative;
+}
+
+html.navidad .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--nv-stripe);
+  pointer-events: none;
+}
+
+html.navidad .site-footer__bottom::before {
+  content: "✦ Felices Fiestas ✦";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--nv-rojo);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html.navidad[data-theme="dark"] .site-footer__bottom::before {
+  color: #ff8a9b;
+}
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO E IMPRESIÓN
+   ========================================================= */
+@media (max-width: 620px) {
+  .nv-flake:nth-child(n + 19) {
+    display: none;
+  }
+
+  html.navidad .brand::before {
+    top: -9px;
+    left: -5px;
+    width: 23px;
+    height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-snow {
+    display: none;
+  }
+
+  html.navidad .site-header::before,
+  html.navidad .site-header::after,
+  html.navidad .product-card__image::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .nv-snow {
+    display: none;
+  }
+}
