@@ -5,6 +5,7 @@ import { getCategoria, getOpcion } from "../../data/menuCategorias";
 import { buscarProductos } from "../../lib/busquedaProductos";
 import CatalogHero from "../../components/catalog/CatalogHero/CatalogHero";
 import CatalogSearch from "../../components/catalog/CatalogSearch/CatalogSearch";
+import MenuSwitcher from "../../components/catalog/MenuSwitcher/MenuSwitcher";
 import MenuOptionGrid from "../../components/catalog/MenuOptionGrid/MenuOptionGrid";
 import CatalogResults from "../../components/catalog/CatalogResults/CatalogResults";
 import DulceTortasSections from "../../components/catalog/DulceTortasSections/DulceTortasSections";
@@ -93,41 +94,7 @@ export default function MenuPage({ categoria, titulo, subtitulo }) {
         subtitulo={subtitulo}
       />
 
-      <nav className="menu-switcher" aria-label="Navegación entre menús">
-        <div className="section-container">
-          <div className="menu-switcher__links">
-            <Link
-              to="/menu-dulce"
-              className={`menu-switcher__link ${
-                categoria === "dulce" ? "is-active" : ""
-              }`}
-              aria-current={categoria === "dulce" ? "page" : undefined}
-            >
-              Menú dulce
-            </Link>
-
-            <Link
-              to="/menu-salado"
-              className={`menu-switcher__link ${
-                categoria === "salado" ? "is-active" : ""
-              }`}
-              aria-current={categoria === "salado" ? "page" : undefined}
-            >
-              Menú salado
-            </Link>
-
-            <Link
-              to="/desayunos"
-              className={`menu-switcher__link ${
-                categoria === "desayunos" ? "is-active" : ""
-              }`}
-              aria-current={categoria === "desayunos" ? "page" : undefined}
-            >
-              Desayunos
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <MenuSwitcher active={categoria} />
 
       <section className="section catalog-navigation">
         <div className="section-container">

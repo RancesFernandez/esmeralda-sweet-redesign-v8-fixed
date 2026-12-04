@@ -18,6 +18,22 @@ Quisiera contarles algunos detalles para que puedan orientarme con las opciones 
 
 ¡Gracias! 💚`;
 
+export const MSG_NAVIDAD = `Hola Esmeralda Sweet 😊
+
+Quisiera consultar por la propuesta navideña y de fin de año.
+
+Me gustaría conocer la disponibilidad y armar mi pedido, aprovechando el descuento por combinar propuestas.
+
+¡Gracias! 🎄`;
+
+export function msgNavidadProducto(nombre) {
+  return `Hola Esmeralda Sweet 😊
+
+Quisiera consultar por la propuesta navideña: ${nombre}.
+
+¡Gracias! 🎄`;
+}
+
 export function whatsappUrl(message = '') {
   return `${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`;
 }

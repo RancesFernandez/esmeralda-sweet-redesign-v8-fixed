@@ -5,11 +5,15 @@ import CotizacionRapida from "../CotizacionRapida/CotizacionRapida";
 import { imagenes } from "../../data/imagenes";
 import "./Navbar.css";
 import { applyTheme, getInitialTheme } from "../../theme.js";
+import { PROPUESTA_NAVIDENA_ACTIVA } from "../Navidad/navidad";
 
 const menuItems = [
   { label: "Menú dulce", to: "/menu-dulce" },
   { label: "Menú salado", to: "/menu-salado" },
   { label: "Desayunos", to: "/desayunos" },
+  ...(PROPUESTA_NAVIDENA_ACTIVA
+    ? [{ label: "Menú navideño", to: "/menu-navidad" }]
+    : []),
 ];
 
 const navItems = [

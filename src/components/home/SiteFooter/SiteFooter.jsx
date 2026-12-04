@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { whatsappUrl } from '../../../data/config';
+import { PROPUESTA_NAVIDENA_ACTIVA } from '../../Navidad/navidad';
 import './SiteFooter.css';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/esmeralda_sweet_uy?igsh=MWE5YjcxNmVsc3k0eQ==&igsi=MWE5YjcxNmVsc3k0eQ==';
@@ -19,6 +20,7 @@ export default function SiteFooter() {
           <Link to="/menu-dulce">Menú dulce</Link>
           <Link to="/menu-salado">Menú salado</Link>
           <Link to="/desayunos">Desayunos</Link>
+          {PROPUESTA_NAVIDENA_ACTIVA && <Link to="/menu-navidad">Menú navideño</Link>}
           <Link to="/#nuestra-historia">Nosotros</Link>
         </div>
 

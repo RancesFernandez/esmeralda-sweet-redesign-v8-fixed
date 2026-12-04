@@ -1,4 +1,5 @@
 import HeroHome from '../components/home/HeroHome/HeroHome';
+import NavidadAnuncio from '../components/home/NavidadAnuncio/NavidadAnuncio';
 import InfoStrip from '../components/home/InfoStrip/InfoStrip';
 import ProductsSection from '../components/home/ProductsSection/ProductsSection';
 import ProcessSection from '../components/home/ProcessSection/ProcessSection';
@@ -23,6 +24,7 @@ export default function Inicio() {
       />
       <main id="main-content" tabIndex={-1}>
       <HeroHome />
+      <NavidadAnuncio />
       <InfoStrip />
       <ProductsSection />
       <ProcessSection />

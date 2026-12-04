@@ -1,0 +1,628 @@
+/* =========================================================
+   MENÚ NAVIDEÑO
+   Los colores navideños se definen acá con valores propios para que la
+   página se vea bien aunque se apague la decoración (html.navidad).
+   ========================================================= */
+
+.nv-page,
+.nv-promo {
+  --nv-rojo: #b3243a;
+  --nv-rojo-vivo: #d63a50;
+  --nv-dorado: #d9ac45;
+  --nv-pino: #0a6048;
+  --nv-pino-claro: #0f7a5b;
+  --nv-stripe: repeating-linear-gradient(-45deg, #b3243a 0 7px, #fff 7px 14px);
+}
+
+html[data-theme="dark"] .nv-page,
+html[data-theme="dark"] .nv-promo {
+  --nv-rojo: #c93a50;
+}
+
+/* Hero del catálogo */
+.catalog-hero--navidad {
+  background:
+    radial-gradient(circle at 14% 30%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px) 0 0 / 96px 96px,
+    radial-gradient(circle at 78% 70%, rgba(255, 255, 255, 0.8) 0 1.5px, transparent 2.5px) 0 0 / 70px 70px,
+    linear-gradient(135deg, #f7ece9 0%, #eef3f0 60%, #e6f1ec 100%);
+}
+
+html[data-theme="dark"] .catalog-hero--navidad {
+  background:
+    radial-gradient(circle at 14% 30%, rgba(255, 255, 255, 0.1) 0 2px, transparent 3px) 0 0 / 96px 96px,
+    linear-gradient(135deg, #2b1c1f 0%, #1d1a18 60%, #1b2a24 100%);
+}
+
+.catalog-hero--navidad .section-kicker {
+  color: var(--nv-rojo, #b3243a);
+}
+
+.menu-switcher__link--navidad {
+  color: var(--nv-rojo, #b3243a);
+}
+
+.menu-switcher__link--navidad::after {
+  background: var(--nv-rojo, #b3243a);
+}
+
+html[data-theme="dark"] .menu-switcher__link--navidad {
+  color: #ff8a9b;
+}
+
+.nv-kicker {
+  margin: 0 0 10px;
+  color: var(--nv-rojo);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .nv-kicker {
+  color: #ff8a9b;
+}
+
+/* =========================================================
+   PANEL DE DESCUENTOS (arriba de todo)
+   ========================================================= */
+.nv-deal {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 64px;
+  padding: 44px 40px 36px;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px) 0 0 / 90px 90px,
+    radial-gradient(circle at 64% 72%, rgba(255, 255, 255, 0.12) 0 1.5px, transparent 2.5px) 0 0 / 70px 70px,
+    linear-gradient(135deg, var(--nv-pino), var(--nv-pino-claro) 55%, var(--nv-pino));
+  box-shadow: 0 24px 54px rgba(10, 96, 72, 0.22);
+}
+
+.nv-deal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--nv-stripe);
+}
+
+.nv-deal .nv-kicker {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.nv-deal__head {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 30px;
+}
+
+.nv-deal__badge {
+  position: relative;
+  flex: 0 0 auto;
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #e0566a, var(--nv-rojo) 58%, #8c1226);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.18),
+    0 14px 28px rgba(0, 0, 0, 0.28);
+  transform: rotate(-8deg);
+}
+
+.nv-deal__badge strong {
+  font-family: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  font-size: 40px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.nv-deal__badge span {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
+.nv-deal h2 {
+  margin: 0;
+  font-family: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.nv-deal__lead {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.nv-deal__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-deal__steps li {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nv-deal__step-number {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--nv-rojo);
+  font-weight: 900;
+}
+
+.nv-deal__steps h3 {
+  margin: 4px 0 6px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.nv-deal__steps p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.nv-deal__bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.nv-deal__combos,
+.nv-deal__example {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #fff;
+  color: #262521;
+}
+
+.nv-deal__combos h3,
+.nv-deal__example h3 {
+  margin: 0 0 12px;
+  color: var(--nv-rojo);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nv-deal__combos ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-deal__combos li {
+  position: relative;
+  padding: 9px 0 9px 24px;
+  border-bottom: 1px dashed #e8e4dd;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.nv-deal__combos li:last-child {
+  border-bottom: 0;
+}
+
+.nv-deal__combos li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--nv-dorado);
+}
+
+.nv-deal__example dl {
+  margin: 0;
+}
+
+.nv-deal__example dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.nv-deal__example dt {
+  color: #5d5951;
+}
+
+.nv-deal__example dd {
+  margin: 0;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.nv-deal__example .is-discount dt,
+.nv-deal__example .is-discount dd {
+  color: var(--nv-rojo);
+  font-weight: 800;
+}
+
+.nv-deal__example .is-total {
+  margin-top: 6px;
+  padding-top: 11px;
+  border-top: 2px solid #262521;
+  font-size: 16px;
+}
+
+.nv-deal__example .is-total dt {
+  color: #262521;
+  font-weight: 800;
+}
+
+/* =========================================================
+   LISTADO DE PROPUESTAS
+   ========================================================= */
+.nv-menu__intro {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+/* La guirnalda bajo el título viene de navidad.css; acá solo se centra. */
+html.navidad .nv-menu__intro .section-title::after {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.nv-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.nv-card {
+  --bb-hi: #ffb3bd;
+  --bb: #c8283c;
+  --bb-lo: #8c1226;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.nv-card--picada {
+  --bb-hi: #8fe0bd;
+  --bb: #12805f;
+  --bb-lo: #07442f;
+}
+
+.nv-card--tortas {
+  --bb-hi: #ffe9a8;
+  --bb: #d9a93a;
+  --bb-lo: #8f6a14;
+}
+
+.nv-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(179, 36, 58, 0.3);
+  box-shadow:
+    0 18px 38px rgba(40, 35, 27, 0.12),
+    0 0 0 3px rgba(179, 36, 58, 0.07);
+}
+
+/* Bastón de caramelo abajo */
+.nv-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--nv-stripe);
+  pointer-events: none;
+}
+
+.nv-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--crema);
+}
+
+.nv-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nieve acumulada arriba de la foto */
+.nv-card__media::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 22px;
+  background-image:
+    radial-gradient(ellipse 10px 14px at 12px 0, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 7px 9px at 33px 0, #fff 96%, transparent 100%),
+    linear-gradient(#fff, #fff);
+  background-size: 46px 100%, 46px 100%, 100% 5px;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 35, 27, 0.2));
+  pointer-events: none;
+}
+
+/* Bolita colgando */
+.nv-card__media::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 22px;
+  z-index: 3;
+  width: 20px;
+  height: 42px;
+  background:
+    linear-gradient(#d9ac45, #d9ac45) 50% 16px / 7px 5px no-repeat,
+    radial-gradient(circle at 36% 32%, var(--bb-hi) 0 12%, var(--bb) 46%, var(--bb-lo) 100%) 50% 100% / 20px 20px no-repeat,
+    linear-gradient(rgba(60, 50, 40, 0.55), rgba(60, 50, 40, 0.55)) 50% 0 / 1px 16px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+  transform-origin: 50% 0;
+  animation: nv-card-bolita 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nv-card--picada .nv-card__media::after {
+  animation-delay: -1.7s;
+}
+
+.nv-card--tortas .nv-card__media::after {
+  animation-delay: -3.1s;
+}
+
+@keyframes nv-card-bolita {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.nv-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 30px;
+}
+
+.nv-card__body h3 {
+  margin: 0;
+  color: var(--verde-esmeralda);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.nv-card__description {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.nv-card__prices {
+  margin: 0 0 18px;
+  padding: 6px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--crema);
+}
+
+.nv-card__prices > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--borde);
+  font-size: 14px;
+}
+
+.nv-card__prices > div:last-child {
+  border-bottom: 0;
+}
+
+.nv-card__prices dt {
+  color: var(--muted);
+}
+
+.nv-card__prices dd {
+  margin: 0;
+  color: var(--texto);
+  font-weight: 800;
+}
+
+.nv-card__price-note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(179, 36, 58, 0.4);
+  border-radius: 12px;
+  background: rgba(179, 36, 58, 0.05);
+  color: var(--texto);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.nv-card__section {
+  margin-bottom: 16px;
+}
+
+.nv-card__section h4 {
+  margin: 0 0 8px;
+  color: var(--nv-rojo);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .nv-card__section h4 {
+  color: #ff8a9b;
+}
+
+.nv-card__section ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nv-card__section li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.nv-card__section li::before {
+  content: "";
+  position: absolute;
+  top: 0.52em;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bb);
+}
+
+.nv-card__note {
+  margin: 2px 0 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.nv-card__cta {
+  margin-top: auto;
+}
+
+.nv-card__section + .nv-card__cta,
+.nv-card__note + .nv-card__cta {
+  margin-top: auto;
+}
+
+.nv-menu__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+/* Botones: verde que pasa a rojo al hover, como el resto del sitio */
+.nv-page .btn-primary:hover {
+  background: var(--nv-rojo);
+  border-color: var(--nv-rojo);
+  box-shadow: 0 8px 20px rgba(179, 36, 58, 0.28);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 980px) {
+  .nv-menu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nv-deal__steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nv-deal {
+    padding: 36px 20px 24px;
+    margin-bottom: 48px;
+    border-radius: 20px;
+  }
+
+  .nv-deal__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nv-deal__badge {
+    width: 96px;
+    height: 96px;
+  }
+
+  .nv-deal__badge strong {
+    font-size: 33px;
+  }
+
+  .nv-deal__bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nv-menu__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   MODO OSCURO
+   ========================================================= */
+html[data-theme="dark"] .nv-card__price-note {
+  background: rgba(201, 58, 80, 0.12);
+  border-color: rgba(255, 138, 155, 0.4);
+}
+
+html[data-theme="dark"] .nv-card__prices {
+  background: var(--crema);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-card__media::after {
+    animation: none;
+  }
+
+  .nv-card {
+    transition: none;
+  }
+}
