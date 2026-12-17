@@ -26,6 +26,14 @@ Me gustaría conocer la disponibilidad y armar mi pedido, aprovechando el descue
 
 ¡Gracias! 🎄`;
 
+export const MSG_ANIO_NUEVO = `Hola Esmeralda Sweet 😊
+
+Quisiera agendar un pedido para Año Nuevo.
+
+¿Me podrían contar las opciones y la disponibilidad?
+
+¡Gracias! 🥂`;
+
 export function msgNavidadProducto(nombre) {
   return `Hola Esmeralda Sweet 😊
 

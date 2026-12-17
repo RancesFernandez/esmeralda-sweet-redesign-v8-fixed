@@ -7,6 +7,7 @@ import Navbar from './components/Navbar/Navbar';
 import MobileOrderBar from './components/MobileOrderBar/MobileOrderBar';
 import SiteFooter from './components/home/SiteFooter/SiteFooter';
 import NavidadDecor from './components/Navidad/NavidadDecor';
+import AvisoAgenda from './components/Navidad/AvisoAgenda';
 import SantaSaludando from './components/Navidad/SantaSaludando';
 import { PROPUESTA_NAVIDENA_ACTIVA } from './components/Navidad/navidad';
 
@@ -57,6 +58,7 @@ export default function App() {
 
       <NavidadDecor />
       <SantaSaludando />
+      <AvisoAgenda />
 
       <Analytics />
       <SpeedInsights />
