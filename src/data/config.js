@@ -26,9 +26,9 @@ Me gustaría conocer la disponibilidad y armar mi pedido, aprovechando el descue
 
 ¡Gracias! 🎄`;
 
-export const MSG_ANIO_NUEVO = `Hola Esmeralda Sweet 😊
+export const MSG_PEDIDO_ENERO = `Hola Esmeralda Sweet 😊
 
-Quisiera agendar un pedido para Año Nuevo.
+Quisiera agendar mi pedido de enero.
 
 ¿Me podrían contar las opciones y la disponibilidad?
 

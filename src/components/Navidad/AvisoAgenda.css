@@ -26,12 +26,12 @@
   backdrop-filter: blur(3px);
 }
 
-/* Bastón de caramelo arriba */
+/* Franja de celebración arriba */
 .aviso::before {
   content: "";
   flex: none;
   height: 8px;
-  background: repeating-linear-gradient(-45deg, #b3243a 0 7px, #fff 7px 14px);
+  background: linear-gradient(90deg, #ffd66b, #ff6f91, #a78bfa, #4fd1c5, #ffd66b);
 }
 
 .aviso__scroll {
@@ -41,43 +41,26 @@
 }
 
 .aviso__header {
-  position: relative;
-  padding: 26px 24px 36px;
+  padding: 34px 20px 30px;
   color: #fff;
   background:
-    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.22) 0 2px, transparent 3px) 0 0 / 90px 90px,
-    radial-gradient(circle at 62% 70%, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 2.5px) 0 0 / 70px 70px,
-    linear-gradient(135deg, #0a6048, #0f7a5b 55%, #0a6048);
-}
-
-/* Nieve acumulada entre la cabecera y el mensaje */
-.aviso__header::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 20px;
-  background:
-    radial-gradient(ellipse 36px 15px at 36px 100%, var(--aviso-fondo, #fff) 96%, transparent 100%) 0 0 / 72px 100% repeat-x,
-    radial-gradient(ellipse 24px 10px at 24px 100%, var(--aviso-fondo, #fff) 96%, transparent 100%) 31px 0 / 83px 100% repeat-x,
-    linear-gradient(var(--aviso-fondo, #fff), var(--aviso-fondo, #fff)) 0 100% / 100% 6px no-repeat;
+    radial-gradient(circle at 10% 24%, #ffd66b 0 4px, transparent 5px),
+    radial-gradient(circle at 22% 78%, #ff6f91 0 3px, transparent 4px),
+    radial-gradient(circle at 34% 12%, #4fd1c5 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 10%, #ff6f91 0 4px, transparent 5px),
+    radial-gradient(circle at 90% 46%, #a78bfa 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 82%, #ffd66b 0 3px, transparent 4px),
+    radial-gradient(circle at 7% 56%, #a78bfa 0 2px, transparent 3px),
+    radial-gradient(circle at 93% 80%, #4fd1c5 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 110%, #178a68, #0a6048 45%, #063a2c);
 }
 
 .aviso__icon {
   display: block;
-  margin-bottom: 6px;
-  font-size: 40px;
-  line-height: 1.1;
-}
-
-.aviso__kicker {
-  margin: 0 0 8px;
-  color: #ffe08a;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-size: 42px;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
 }
 
 .aviso h2 {
@@ -85,68 +68,53 @@
   outline: none;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
-  font-weight: 600;
-  font-size: clamp(1.9rem, 8vw, 2.4rem);
-  line-height: 1.05;
-  text-wrap: balance;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 13vw, 3.6rem);
+  line-height: 1;
+}
+
+.aviso__anio {
+  display: block;
+  color: #ffd66b;
+  font-size: clamp(4.6rem, 25vw, 6.6rem);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
+  text-shadow: 0 4px 18px rgba(255, 214, 107, 0.45);
 }
 
 .aviso__body {
-  padding: 14px 28px 20px;
+  padding: 22px 26px 22px;
   font-size: 15px;
   line-height: 1.55;
 }
 
 .aviso__body p {
-  margin: 0 0 12px;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
-.aviso__body .aviso__cerrada {
-  padding: 14px 12px 16px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #c92a41, #9e1b30);
-  box-shadow: 0 10px 22px rgba(179, 36, 58, 0.32);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1.3;
-  text-transform: uppercase;
+.aviso__body .aviso__gracias {
+  margin: 0 0 10px;
+  color: #b3243a;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
 }
 
-.aviso__cerrada strong {
+.aviso__body .aviso__descanso {
+  margin: 0 0 20px;
+}
+
+.aviso__descanso strong {
   display: block;
-  margin-top: 4px;
-  color: #ffe08a;
-  font-size: clamp(1.5rem, 7.4vw, 2rem);
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-}
-
-.aviso__body .aviso__abierta {
-  padding: 12px;
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 7px 16px;
   border: 2px solid #d9ac45;
-  border-radius: 18px;
+  border-radius: 999px;
   background: #fff6dc;
   color: #0a6048;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.aviso__abierta strong {
-  display: block;
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1.25;
-}
-
-.aviso__body .aviso__saludo {
-  color: #b3243a;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 26px;
+  font-size: 16px;
 }
 
 .aviso__button {
@@ -214,18 +182,17 @@
 
 /* Modo oscuro */
 html[data-theme="dark"] .aviso {
-  --aviso-fondo: #26211e;
   background: #26211e;
   color: #f5f1eb;
 }
 
-html[data-theme="dark"] .aviso__body .aviso__abierta {
-  background: rgba(217, 172, 69, 0.14);
-  color: #ffe08a;
+html[data-theme="dark"] .aviso__body .aviso__gracias {
+  color: #ff8a9b;
 }
 
-html[data-theme="dark"] .aviso__body .aviso__saludo {
-  color: #ff8a9b;
+html[data-theme="dark"] .aviso__descanso strong {
+  background: rgba(217, 172, 69, 0.14);
+  color: #ffe08a;
 }
 
 html[data-theme="dark"] .aviso__button--ghost {
@@ -236,47 +203,35 @@ html[data-theme="dark"] .aviso__button--ghost {
 /* Pantallas bajas (celular acostado o chico) */
 @media (max-height: 640px) {
   .aviso__header {
-    padding: 14px 52px 28px;
+    padding: 14px 52px;
   }
 
   .aviso__icon {
-    display: none;
+    margin-bottom: 2px;
+    font-size: 26px;
   }
 
   .aviso h2 {
-    font-size: 1.7rem;
+    font-size: 2rem;
+  }
+
+  .aviso__anio {
+    font-size: 3.8rem;
   }
 
   .aviso__body {
-    padding: 8px 20px 16px;
+    padding: 12px 20px 16px;
     font-size: 14px;
     line-height: 1.45;
   }
 
-  .aviso__body p {
-    margin-bottom: 8px;
+  .aviso__body .aviso__gracias {
+    margin-bottom: 6px;
+    font-size: 16px;
   }
 
-  .aviso__body .aviso__cerrada {
-    padding: 8px 10px 10px;
-    font-size: 12px;
-  }
-
-  .aviso__cerrada strong {
-    font-size: 1.4rem;
-  }
-
-  .aviso__body .aviso__abierta {
-    padding: 7px 10px;
-    font-size: 13px;
-  }
-
-  .aviso__abierta strong {
-    font-size: 20px;
-  }
-
-  .aviso__body .aviso__saludo {
-    font-size: 21px;
+  .aviso__body .aviso__descanso {
+    margin-bottom: 12px;
   }
 
   .aviso__button {

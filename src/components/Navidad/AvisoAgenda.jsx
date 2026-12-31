@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { MSG_ANIO_NUEVO, whatsappUrl } from '../../data/config';
+import { MSG_PEDIDO_ENERO, whatsappUrl } from '../../data/config';
 import { AVISO_AGENDA_ACTIVO, AVISO_AGENDA_HASTA } from './navidad';
 import './AvisoAgenda.css';
 
-const STORAGE_KEY = 'esmeralda-aviso-agenda-2026';
+const STORAGE_KEY = 'esmeralda-aviso-agenda-2027';
 
 function debeMostrarse() {
   if (!AVISO_AGENDA_ACTIVO || Date.now() > Date.parse(AVISO_AGENDA_HASTA)) return false;
@@ -60,33 +60,30 @@ export default function AvisoAgenda() {
 
       <div className="aviso__scroll">
         <header className="aviso__header">
-          <span className="aviso__icon" aria-hidden="true">🎄</span>
-          <p className="aviso__kicker">Un mensajito navideño</p>
-          <h2 id="aviso-titulo" ref={titleRef} tabIndex={-1}>¡Gracias por tanto cariño!</h2>
+          <span className="aviso__icon" aria-hidden="true">✨🥂🎉</span>
+          <h2 id="aviso-titulo" ref={titleRef} tabIndex={-1}>
+            Feliz <span className="aviso__anio">2027</span>
+          </h2>
         </header>
 
         <div className="aviso__body">
           <div id="aviso-texto">
-            <p className="aviso__cerrada">
-              Agenda para Navidad <strong>ya cerrada <span aria-hidden="true">💔</span></strong>
+            <p className="aviso__gracias">
+              Gracias por la confianza de siempre <span aria-hidden="true">💖</span>
             </p>
-            <p className="aviso__abierta">
-              ¡Pero seguimos tomando pedidos para
-              <strong><span aria-hidden="true">🥂 </span>Año Nuevo!</strong>
-            </p>
-            <p className="aviso__saludo">
-              ¡Felices Fiestas! <span aria-hidden="true">✨</span>
+            <p className="aviso__descanso">
+              Nos tomamos unos días para descansar. <strong>Volvemos el 7 de enero.</strong>
             </p>
           </div>
 
           <a
             className="aviso__button aviso__button--primary"
-            href={whatsappUrl(MSG_ANIO_NUEVO)}
+            href={whatsappUrl(MSG_PEDIDO_ENERO)}
             target="_blank"
             rel="noreferrer"
             onClick={cerrar}
           >
-            Agendar para Año Nuevo
+            Agendar mi pedido de enero
           </a>
           <button type="button" className="aviso__button aviso__button--ghost" onClick={cerrar}>
             Seguir mirando la página

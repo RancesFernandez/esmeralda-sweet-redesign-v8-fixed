@@ -20,10 +20,10 @@ export const PROPUESTA_NAVIDENA_ACTIVA = true;
 /**
  * Aviso de agenda que aparece al ingresar al sitio.
  * Se apaga solo después de AVISO_AGENDA_HASTA; para quitarlo antes
- * (por ejemplo, si se completa Año Nuevo) poner AVISO_AGENDA_ACTIVO en false.
+ * (por ejemplo, si vuelven antes del 7 de enero) poner AVISO_AGENDA_ACTIVO en false.
  */
 export const AVISO_AGENDA_ACTIVO = true;
-export const AVISO_AGENDA_HASTA = '2026-12-31T23:59:59-03:00';
+export const AVISO_AGENDA_HASTA = '2027-01-06T23:59:59-03:00';
 
 export function applyNavidad() {
   document.documentElement.classList.toggle('navidad', NAVIDAD_ACTIVA);
